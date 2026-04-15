@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Registration | BizFlow Placements</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <div class="bg-blue-600 text-white py-6 text-center shadow-lg">
+        <h1 class="text-3xl font-bold">BizFlow Placements</h1>
+        <p class="mt-2">Register your profile to get the best jobs in Nanded</p>
+    </div>
+
+    <div class="max-w-2xl mx-auto my-10 px-4">
+        <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-blue-600">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Candidate Details Form</h2>
+            
+            <form id="candidateForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700">Full Name</label>
+                        <input type="text" id="name" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700">Phone Number</label>
+                        <input type="tel" id="phone" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700">Which Job are you looking for?</label>
+                    <select id="jobType" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                        <option value="Delivery Partner">Delivery Partner</option>
+                        <option value="Office Staff / Receptionist">Office Staff / Receptionist</option>
+                        <option value="Sales & Marketing">Sales & Marketing</option>
+                        <option value="Driver">Driver</option>
+                        <option value="Graphic Designer / Video Editor">Graphic Designer / Video Editor</option>
+                        <option value="Other">Other (Special Category)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700">Education (e.g. 10th, 12th, Graduate)</label>
+                    <input type="text" id="education" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700">Work Experience (if any)</label>
+                    <textarea id="experience" placeholder="e.g. Worked for 1 year in a showroom" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none h-24"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-gray-700">Preferred Work Area in Nanded</label>
+                    <input type="text" id="area" placeholder="e.g. Workshop, Taroda Naka, CIDCO" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-400 outline-none">
+                </div>
+
+                <button type="button" onclick="sendToWhatsApp()" class="w-full bg-green-500 text-white font-bold py-4 rounded-xl hover:bg-green-600 transition shadow-lg text-lg flex items-center justify-center">
+                    <i class="fab fa-whatsapp mr-3 text-2xl"></i> Send My Details to BizFlow
+                </button>
+            </form>
+            
+            <p class="text-xs text-center text-gray-500 mt-4">Note: Clicking submit will open your WhatsApp to send the details to us.</p>
+        </div>
+    </div>
+
+    <footer class="text-center py-6 text-gray-500">
+        &copy; 2026 BizFlow Placements - Nanded
+    </footer>
+
+    <script>
+        function sendToWhatsApp() {
+            // Collecting Form Data
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const jobType = document.getElementById('jobType').value;
+            const education = document.getElementById('education').value;
+            const experience = document.getElementById('experience').value;
+            const area = document.getElementById('area').value;
+
+            // Checking if basic fields are filled
+            if(name === "" || phone === "" || education === "") {
+                alert("Please fill all the required details!");
+                return;
+            }
+
+            // Formatting the message for WhatsApp
+            const message = `*--- New Candidate Application ---*%0A%0A` +
+                            `*Name:* ${name}%0A` +
+                            `*Phone:* ${phone}%0A` +
+                            `*Looking for:* ${jobType}%0A` +
+                            `*Education:* ${education}%0A` +
+                            `*Experience:* ${experience}%0A` +
+                            `*Preferred Area:* ${area}%0A%0A` +
+                            `Please suggest a job for me.`;
+
+            // Admin WhatsApp Number
+            const adminNumber = "919422962862";
+
+            // Open WhatsApp Link
+            const whatsappURL = `https://wa.me/${adminNumber}?text=${message}`;
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+
+</body>
+</html>
